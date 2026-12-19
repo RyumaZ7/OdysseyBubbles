@@ -1,0 +1,17 @@
+name: OdysseyBubbles
+version: 1.0.0
+main: com.odyssey.bubbles.OdysseyBubbles
+api-version: '26.3'
+description: Balões de chat sobre a cabeça com animação de digitando.
+commands:
+  odysseybubbles:
+    description: Recarrega o plugin.
+    usage: /odysseybubbles reload
+    aliases: [obubbles]
+permissions:
+  odysseybubbles.show:
+    description: Mostra o balão quando o jogador fala.
+    default: true
+  odysseybubbles.admin:
+    description: Usa /odysseybubbles reload.
+    default: op
