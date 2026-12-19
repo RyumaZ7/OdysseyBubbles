@@ -35,10 +35,12 @@ public final class OdysseyBubbles extends JavaPlugin implements Listener {
     private record Bubble(TextDisplay display, BukkitTask task) {}
 
     private final Map<UUID, Bubble> bubbles = new HashMap<>();
+    private volatile boolean normalChat = true;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        normalChat = getConfig().getBoolean("normal-chat", true);
         getServer().getPluginManager().registerEvents(this, this);
     }
 
@@ -57,11 +59,20 @@ public final class OdysseyBubbles extends JavaPlugin implements Listener {
         }
         if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
             reloadConfig();
+            normalChat = getConfig().getBoolean("normal-chat", true);
             sender.sendMessage(Component.text("OdysseyBubbles recarregado.", NamedTextColor.GREEN));
         } else {
             sender.sendMessage(Component.text("Uso: /odysseybubbles reload", NamedTextColor.GRAY));
         }
         return true;
+    }
+
+    // Se normal-chat for false, os jogadores deixam de receber a mensagem no chat
+    // (o console continua recebendo, para o log). A bolha continua funcionando.
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onChatHide(AsyncChatEvent event) {
+        if (normalChat) return;
+        event.viewers().removeIf(audience -> audience instanceof Player);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

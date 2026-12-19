@@ -1,3 +1,7 @@
+# Mostrar a mensagem no chat normal? (true = chat normal + bolha, false = só a bolha)
+# Com false, ninguém vê a mensagem no chat, só na bolha acima da cabeça (o console ainda registra).
+normal-chat: true
+
 # Altura do balão acima da cabeça (em blocos). Suba se cobrir o nametag/tag do TAB.
 height-offset: 0.55
 
